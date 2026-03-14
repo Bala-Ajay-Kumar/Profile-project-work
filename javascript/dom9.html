@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            background-color:black;
+            height:70vh;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bg-container{
+
+            border:5px solid white;
+            height: 450px;
+            width:300px;
+             
+            padding:20px;
+        }
+
+        input{
+            height:60px;
+            width:300px;
+            display: flex;
+            font-size:30px;
+        }
+
+         .button {
+    display: grid;
+    /* Defines 4 equal columns */
+    grid-template-columns: repeat(4, 60px); 
+    grid-gap: 10px;
+    justify-content: center;
+    padding: 20px;
+    background-color: #333; /* Dark background for the calculator body */
+    border-radius: 10px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+button {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%; /* Makes buttons circular */
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background-color: #505050;
+    color: white;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #707070;
+}
+
+/* Styling for specific types of buttons */
+button:last-child { 
+    background-color: #ff9500; /* Yellow for the equals sign */
+}
+
+button:nth-child(-n+4), button:nth-child(4n) {
+    background-color: #ff9500; /* Yellow for operators */
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bg-container" id="calauator">
+           <input id="display" type="text"  required="input">
+           <div class="button">
+              <button onclick="cleandisplay()">AC</button>
+              <button onclick="onclicked('%')">%</button>
+              <button onclick="cleandisplay()">x</button>
+              <button onclick="onclicked('/')">/</button>
+              <button onclick="onclicked('7')">7</button>
+              <button onclick="onclicked('8')">8</button>
+              <button onclick="onclicked('9')">9</button>
+              <button onclick="onclicked('x')">x</button>
+              <button onclick="onclicked('4')">4</button>
+              <button onclick="onclicked('5')">5</button>
+              <button onclick="onclicked('6')">6</button>
+              <button onclick="onclicked('-')">-</button>
+              <button onclick="onclicked('1')">1</button>
+              <button onclick="onclicked('2')">2</button>
+              <button onclick="onclicked('3')">3</button>
+              <button onclick="onclicked('+')">+</button>
+              <button onclick="onclicked('00')">00</button>
+              <button onclick="onclicked('0')">0</button>
+              <button onclick="onclicked('.')">.</button>
+              <button onclick="calauator()">=</button>
+           </div>
+        </div>
+    </div>
+
+    <script>
+        let displayEle =document.getElementById("display")
+        function onclicked(input){
+            displayEle.value += input;
+        }
+        function cleandisplay(){
+            displayEle.value = " ";
+        }
+
+        function calauator(){
+
+            try{
+            displayEle.value = eval(displayEle.value);
+            }
+            catch(error){
+                displayEle.value = "Error";
+            }
+        }
+    </script>
+</body>
+</html>

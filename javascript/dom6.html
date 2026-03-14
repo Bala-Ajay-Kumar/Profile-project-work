@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       .bg-container{
+        background-color:aquamarine;
+       height:50vh;
+       margin:10px;
+       padding:30px;
+       display:flex;
+       justify-content: center;
+       align-items: center;
+       }
+       .card{
+        height:20vh;
+        width:20vw;
+        background-color:black;
+         
+    }
+    h1{
+        color:#ffffff;
+        text-align:center;
+    }
+    p{
+        color:#ffffff;
+        text-align:center;
+    }
+    .card-button{
+        display:flex;
+        justify-content: center;
+        align-items: center;
+    }
+    button{
+    padding: 10px;  /* Required for margin auto */
+    margin: 0 auto;    /* Centers the block */
+    width: 80px;
+
+    }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <div class="card">
+         <h1>Count</h1>
+         <p id="countvalue">0</p>
+         <div class="card-button">
+         <button onclick="ondecreasce()">decreasce</button>
+         <button onclick="onReset()">Reset</button>
+         <button onclick="onInscreasce()">Increasce</button>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        let countElement =document.getElementById("countvalue")
+         function ondecreasce(){
+        let lastcountvalue = countElement.textContent;
+        let updatedCountvalue = parseInt(lastcountvalue)-1
+        countElement.textContent = updatedCountvalue
+         }
+         
+         function  onInscreasce(){
+        let lastcountvalue = countElement.textContent;
+        let updatedCountvalue = parseInt(lastcountvalue)+1
+        countElement.textContent = updatedCountvalue
+         } 
+        function onReset(){  
+        let updatedcountvalue = 0;
+        countElement.textContent = updatedcountvalue;
+}
+
+
+    </script>
+</body>
+</html>

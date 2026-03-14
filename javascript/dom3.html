@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .bg-container{
+            background-color:aquamarine;
+            height:100vh;
+            display:flex;
+            align-items: center;
+            justify-content: center;
+             gap:10px;
+        }
+        .card{
+             display: flex;
+  flex-direction: column;
+  gap: 20px;
+        }
+        button{
+            height:70px;
+            width:70px;
+            font-size:15px;
+        }
+        .card2{
+            background-color: #191938; /* Dark navy/black background */
+  width: 100px;
+  padding: 25px 15px;
+  border-radius: 40px; /* Gives the rounded "pill" look */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+        }
+        .button1{
+            height:50px;
+            width:50px;
+            border-radius: 50%;
+            background-color:#ffffff;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+      <div class="card">
+       <button id="stoplight" onclick="start()">Start</button>
+       <button id="readlight" onclick="Read()">Read</button>
+       <button id="golight" onclick="Stop()">Stop</button>
+
+      </div>
+        <div class="card2">
+          <div class="button1" id="stopButtonlight"></div>
+          <div class="button1" id="readButtonlight"></div>
+          <div class="button1" id="goButtonlight"></div>
+        </div>
+    </div>
+    <script>
+            
+  function start() {
+    document.getElementById("stoplight").style.backgroundColor = "#cf1124";
+    document.getElementById("stopButtonlight").style.backgroundColor = "#cf1124";
+
+    document.getElementById("readlight").style.backgroundColor = "white";
+    document.getElementById("readButtonlight").style.backgroundColor = "white";
+
+    document.getElementById("golight").style.backgroundColor = "blue";
+    document.getElementById("goButtonlight").style.backgroundColor = "blue";
+  }
+
+  function Read() {
+    document.getElementById("stoplight").style.backgroundColor = "blue";
+    document.getElementById("stopButtonlight").style.backgroundColor = "blue";
+
+    document.getElementById("readlight").style.backgroundColor = "orange";
+    document.getElementById("readButtonlight").style.backgroundColor = "orange";
+
+    document.getElementById("golight").style.backgroundColor = "blue";
+    document.getElementById("goButtonlight").style.backgroundColor = "blue";
+  }
+
+  function Stop() {
+    document.getElementById("stoplight").style.backgroundColor = "blue";
+    document.getElementById("stopButtonlight").style.backgroundColor = "blue";
+
+    document.getElementById("readlight").style.backgroundColor = "blue";
+    document.getElementById("readButtonlight").style.backgroundColor = "blue";
+
+    document.getElementById("golight").style.backgroundColor = "green";
+    document.getElementById("goButtonlight").style.backgroundColor = "green";
+  }
+</script>
+
+               
+    </script>
+</body>
+</html>

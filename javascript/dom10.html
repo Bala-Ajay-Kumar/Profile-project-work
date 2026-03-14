@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dom10.css">
+</head>
+<body>
+    <div class="bg-container">
+         <div class="card">
+            <input type="text" required="text" id="display">
+        
+            <div class="card-button">
+              <button onclick="sendvalue('+')">+</button>
+              <button onclick="sendvalue('7')">7</button>
+              <button onclick="sendvalue('8')">8</button>
+              <button onclick="sendvalue('9')">9</button>
+              <button onclick="sendvalue('-')">-</button>
+              <button onclick="sendvalue('4')">4</button>
+              <button onclick="sendvalue('5')">5</button>
+              <button onclick="sendvalue('6')">6</button>
+              <button onclick="sendvalue('*')">*</button>
+              <button onclick="sendvalue('1')">1</button>
+              <button onclick="sendvalue('2')">2</button>
+              <button onclick="sendvalue('3')">3</button>
+              <button onclick="sendvalue('/')">/</button>
+              <button onclick="sendvalue('0')">0</button>
+              <button onclick="sendvalue('.')">.</button>
+              <button onclick="calculate()">=</button>
+              <button onclick="clearDisplay()">c</button>
+            </div>
+            </div>   
+    </div>
+    <script>
+        let displayEle =document.getElementById("display")
+
+        function sendvalue (input){
+            displayEle.value += input
+        }
+        function  clearDisplay(){
+            displayEle.value = "";
+        }
+        function calculate(){
+            displayEle.value =eval(displayEle.value)
+        }
+    </script>
+</body>
+</html>

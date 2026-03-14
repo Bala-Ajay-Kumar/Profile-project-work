@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="dom5.css">
+
+</head>
+<body>
+    <div class="bg-container">
+          <div class="card">
+            <p id="paragraphm"  onclick="texteds()" >0:0</p>
+          </div>
+    </div>
+
+    <script>
+        let paragraphmEle =document.getElementById("paragraphm")
+        function texteds(){
+         let lastparagraphm=paragraphmEle .textContent;
+         let updatedparagraphm=parseInt(lastparagraphm) + 1
+         paragraphmEle .textContent =updatedparagraphm;
+
+         if(updatedparagraphm > 0){
+           paragraphmEle.style.color="red";
+           paragraphmEle.style.fontSize="50vh";
+         }else{
+            paragraphmEle.style.color="black";
+         }
+        }
+
+        setInterval(texteds,1000)
+    </script>
+</body>
+</html>

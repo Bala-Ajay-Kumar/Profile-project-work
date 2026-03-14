@@ -1,0 +1,21 @@
+.bg-container{
+    background-color:aquamarine;
+    height:100vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.card{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    padding:10px;
+}
+
+p{
+    font-family:'Courier New', Courier, monospace;
+    font-size:40px;
+    color:black;
+
+}

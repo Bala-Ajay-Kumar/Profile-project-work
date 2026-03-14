@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dom7.css">
+</head>
+<body>
+     <div class="bg-container">
+         <div class="card">
+             <h1>Count</h1>
+             <p id="countvalue">0:0</p>
+             <button onclick="onIncrement()">+</button>
+             <button onclick="ondecrease()">-</button>
+         </div>
+
+     </div>
+
+     <script>
+        let countElement =document.getElementById("countvalue")
+            function onIncrement(){
+            let lastcountvalue =countElement.textContent
+            let updatedcountvalue =parseInt(lastcountvalue)+1
+            countElement.textContent =updatedcountvalue
+            }
+            
+
+            function ondecrease(){
+            let lastcountvalue =countElement.textContent
+            let updatedcountvalue =parseInt(lastcountvalue)-1
+            countElement.textContent =updatedcountvalue
+            }
+             
+     </script>
+</body>
+</html>

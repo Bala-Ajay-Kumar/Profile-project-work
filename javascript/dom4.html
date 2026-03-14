@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .bg-container{
+            background-image:url("https://png.pngtree.com/thumb_back/fh260/background/20260107/pngtree-city-night-view-traffic-flow-image_20996926.webp");
+            background-size:cover;
+            height:70vh;
+            display:flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+        .card{
+            display:flex;
+            flex-direction:column;
+            justify-content: center;
+            align-items: center;
+            gap:10px;
+            padding: 10px;
+        }
+
+         .card2{
+            background-color:indigo;
+            border-radius:35px;
+            height:50vh;
+            width:10%;
+            display:flex;
+            flex-direction:column;
+            align-items: center;
+            justify-content: center;
+            margin:10px;
+            padding:10px;
+         }
+         .bulb{
+            height:50px;
+            width:40px;
+            background-color:#4b5069;
+            width:50px;
+            margin:10px;
+            padding:10px;
+            border-radius:50%;
+            color:#ffffff;
+            border:2px solid  black;
+
+         }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+           <div class="card">
+             <button   onclick="start()"></button>
+             <button  ></button>
+             <button  ></button>
+           </div>
+           <div class="card2">
+            <div class="bulb" id="bulbred"></div>
+            <div class="bulb" id="bulborange"></div>
+            <div class="bulb" id="bulbgreen"></div>
+           </div>
+    </div>
+
+
+    <script>
+        let currentlight =0;
+          function start(){
+        document.getElementById("bulbred").style.backgroundColor = "#4b5069";
+        document.getElementById("bulborange").style.backgroundColor = "#4b5069";
+        document.getElementById("bulbgreen").style.backgroundColor = "#4b5069";
+
+           if(currentlight == 0){
+            document.getElementById("bulbred").style.backgroundColor="red";
+            currentlight = 1;
+           }else if(currentlight == 1){
+           document.getElementById("bulborange").style.backgroundColor="yellow";
+           currentlight = 2;
+           }else{
+            document.getElementById("bulbgreen").style.backgroundColor="green";
+            currentlight = 0;
+           }
+          }
+    setInterval(start, 3000);
+           
+
+         
+    </script>
+</body>
+</html>

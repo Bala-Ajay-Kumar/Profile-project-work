@@ -1,0 +1,119 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interest Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculator-app">
+    <header class="app-header">
+        <h1>Interest Calculator</h1>
+        <div class="icon-moon">🌙</div>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <label class="section-title">Interest Type</label>
+            <div class="radio-group">
+                <label><input type="radio" name="interest-type" value="simple" checked> Simple</label>
+                <label><input type="radio" name="interest-type" value="compound"> Compound</label>
+            </div>
+        </div>
+
+        <div class="input-box">
+            <label>Amount *</label>
+            <input id="amount" type="number" placeholder="₹ 0.00">
+        </div>
+
+        <div class="section">
+            <label class="section-title">Interest Rate is in</label>
+            <div class="radio-group">
+                <label><input type="radio" name="rate-type" checked> Rupee per month</label>
+                <label><input type="radio" name="rate-type"> Percent per annum</label>
+            </div>
+        </div>
+
+        <div class="input-box rate-box">
+            <label>Interest Rate *</label>
+            <div class="flex-input">
+                <input id="rate" type="number" placeholder="0.0">
+                <span class="symbol">₹</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <label class="section-title">Loan Duration Type</label>
+            <div class="radio-group">
+                <label><input type="radio" name="duration"> Time period</label>
+                <label><input type="radio" name="duration" checked> Start and End date</label>
+            </div>
+        </div>
+
+        <div class="date-container">
+            <div class="input-box">
+                <label>Choose Start Date</label>
+                <input id="startDate" type="date">
+            </div>
+            <div class="input-box">
+                <label>Choose End Date</label>
+                <input id="endDate" type="date">
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-clear" onclick="clearFields()">Clear</button>
+            <button class="btn btn-calculate" onclick="calculateInterest()">Calculate</button>
+        </div>
+
+        <div id="resultArea" class="result-card" style="display: none;">
+            <p id="resPrincipal"></p>
+            <p id="resInterest"></p>
+            <p class="highlight" id="resAmount"></p>
+            <p class="highlight" id="resTotal"></p>
+            <button class="share-link">SHARE</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateInterest() {
+        // Inputs నుంచి డేటా తీసుకోవడం
+        let p = parseFloat(document.getElementById("amount").value);
+        let r = parseFloat(document.getElementById("rate").value);
+        let start = new Date(document.getElementById("startDate").value);
+        let end = new Date(document.getElementById("endDate").value);
+
+        if (isNaN(p) || isNaN(r) || isNaN(start) || isNaN(end)) {
+            alert("దయచేసి అన్ని వివరాలు నింపండి!");
+            return;
+        }
+
+        // నెలల తేడాను లెక్కించడం
+        let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+        
+        // సింపుల్ ఇంట్రెస్ట్ ఫార్ములా (వడ్డీ రూపాయిల్లో అయితే)
+        let interest = (p * r * months) / 100;
+        let total = p + interest;
+
+        // రిజల్ట్ చూపించడం
+        document.getElementById("resultArea").style.display = "block";
+        document.getElementById("resPrincipal").innerText = "Principal amount : ₹" + p.toLocaleString();
+        document.getElementById("resInterest").innerText = "Interest rate : " + r + " rupees per month";
+        document.getElementById("resAmount").innerText = "Interest amount : ₹" + interest.toLocaleString();
+        document.getElementById("resTotal").innerText = "Total amount : ₹" + total.toLocaleString();
+    }
+
+    function clearFields() {
+        document.getElementById("amount").value = "";
+        document.getElementById("rate").value = "";
+        document.getElementById("startDate").value = "";
+        document.getElementById("endDate").value = "";
+        document.getElementById("resultArea").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

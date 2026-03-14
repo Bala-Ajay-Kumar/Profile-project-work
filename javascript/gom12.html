@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .nav-container{
+            background-color:black;
+            height:50px;
+            margin:0px;
+            padding:5px;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+    
+        }
+        h1{
+            color:#ffffff;
+            text-align:center;
+        }
+
+        .card{
+            background-color:blueviolet;
+            height:80vh;
+            width:99.0vw;
+            padding: 20px;
+        }
+        form{
+          display:flex;
+            justify-content:center;
+            align-items: center; 
+            flex-direction: column;
+            padding:20px;
+        }
+
+        label{
+            color:black;
+        }
+        .-card{
+            background-color:#ffffff;
+            height:40vh;
+            width:400px;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            padding:20px;
+            margin:0 auto;
+        }
+
+        button{
+            height:40px;
+            width:90px;
+            background-color:aqua;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-container">
+     <h1>Interest Calculator</h1>
+    </div>
+
+
+    <div class="card">
+    <div class="-card">
+     <form>
+        <label>Amount:</label>
+        <input type="Amount" placeholder="Amount" id="Amount"><br>
+
+        <label>TIP: </label>
+        <input type="Tip" placeholder="Tip" id="Tip"><br>
+
+
+        <label>GST:</label>
+        <input type="GST" placeholder="GST" id="GST"><br>
+
+        <label>Total Amount :</label>
+        <input type="TotalAmount" placeholder="Total Amount" id="TotalAMount"><br>
+
+        <button onclick="calculatortip()">Calculator</button>
+     </form>
+  </div>
+    </div>
+
+
+    <script>
+        function calculatortip(){
+            event.preventDefault();
+     let amount = parseFloat(document.getElementById("Amount").value);
+     let  tipPercent =parseFloat(document.getElementById("Tip").value);
+     let  gstPercent = parseFloat(document.getElementById("GST").value);
+
+     if(isNaN (amount) || isNaN (tipPercent) || isNaN(gstPercent)){
+      alert("please enter all value");
+      return;
+
+     }
+
+     let TipAmount =(amount *  tipPercent)/100
+     let gstAmount =(amount * gstPercent)/100
+     let finalAmount= amount + TipAmount + gstAmount;
+     document.getElementById("TotalAMount").value= finalAmount.toFixed(2)
+     
+        } 
+    </script>
+</body>
+</html>

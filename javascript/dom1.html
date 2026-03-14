@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dom1.css">
+</head>
+<body>
+     <div class="bg-container">
+         <div>
+            <img id="bulb" src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/bulb-go-on-img.png" alt="Outdoor Lighting">
+        </div>
+        <div>
+            <img  class="cat-image" id="cat" src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/cat-img.png" alt="">
+        </div>
+           <div class="d-flex flex-row align-items-center justify-content-center">
+            <div class="card">
+                <button onclick="on()">on</button>
+                <button onclick="off()">off</button>
+
+            </div>
+
+    </div>
+    </div>
+       <script>
+          function on(){
+         document.getElementById("bulb").src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/bulb-go-on-img.png";
+         document.getElementById("cat").src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/cat-img.png"
+          }
+        function off(){
+         document.getElementById("bulb").src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/bulb-go-off-img.png";
+         document.getElementById("cat").src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/cat-eyes-img.png"
+         
+        }
+
+       </script>
+</body>
+</html>
